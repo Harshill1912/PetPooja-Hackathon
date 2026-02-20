@@ -1,0 +1,130 @@
+frame,timestamp,second,scenario,drawer_state,person_present,hand_action,risk_level,hand_x,hand_y,hand_phase,hand_detail
+0,2026-02-19 10:00:00.000,0.0,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+7,2026-02-19 10:00:00.466,0.47,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+14,2026-02-19 10:00:00.933,0.93,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+21,2026-02-19 10:00:01.399,1.4,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+28,2026-02-19 10:00:01.866,1.87,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+35,2026-02-19 10:00:02.333,2.33,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+42,2026-02-19 10:00:02.799,2.8,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+49,2026-02-19 10:00:03.266,3.27,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+56,2026-02-19 10:00:03.733,3.73,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+63,2026-02-19 10:00:04.200,4.2,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+70,2026-02-19 10:00:04.666,4.67,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+77,2026-02-19 10:00:05.133,5.13,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+84,2026-02-19 10:00:05.599,5.6,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+91,2026-02-19 10:00:06.066,6.07,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+98,2026-02-19 10:00:06.533,6.53,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+105,2026-02-19 10:00:07.000,7.0,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+112,2026-02-19 10:00:07.466,7.47,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+119,2026-02-19 10:00:07.933,7.93,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+126,2026-02-19 10:00:08.400,8.4,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+133,2026-02-19 10:00:08.866,8.87,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+140,2026-02-19 10:00:09.333,9.33,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+147,2026-02-19 10:00:09.800,9.8,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+154,2026-02-19 10:00:10.266,10.27,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,378,AT_DRAWER,Standard cash handling
+161,2026-02-19 10:00:10.733,10.73,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,383,AT_DRAWER,Standard cash handling
+168,2026-02-19 10:00:11.199,11.2,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,384,AT_DRAWER,Standard cash handling
+175,2026-02-19 10:00:11.666,11.67,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,378,AT_DRAWER,Standard cash handling
+182,2026-02-19 10:00:12.133,12.13,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,376,AT_DRAWER,Standard cash handling
+189,2026-02-19 10:00:12.599,12.6,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,380,AT_DRAWER,Standard cash handling
+196,2026-02-19 10:00:13.066,13.07,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,384,AT_DRAWER,Standard cash handling
+203,2026-02-19 10:00:13.533,13.53,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,381,AT_DRAWER,Standard cash handling
+210,2026-02-19 10:00:14.000,14.0,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,376,AT_DRAWER,Standard cash handling
+217,2026-02-19 10:00:14.466,14.47,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,378,AT_DRAWER,Standard cash handling
+224,2026-02-19 10:00:14.933,14.93,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,383,AT_DRAWER,Standard cash handling
+231,2026-02-19 10:00:15.400,15.4,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,383,AT_DRAWER,Standard cash handling
+238,2026-02-19 10:00:15.866,15.87,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,378,AT_DRAWER,Standard cash handling
+245,2026-02-19 10:00:16.333,16.33,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,376,AT_DRAWER,Standard cash handling
+252,2026-02-19 10:00:16.800,16.8,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,380,AT_DRAWER,Standard cash handling
+259,2026-02-19 10:00:17.266,17.27,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,384,AT_DRAWER,Standard cash handling
+266,2026-02-19 10:00:17.733,17.73,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,381,AT_DRAWER,Standard cash handling
+273,2026-02-19 10:00:18.199,18.2,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,376,AT_DRAWER,Standard cash handling
+280,2026-02-19 10:00:18.666,18.67,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,378,AT_DRAWER,Standard cash handling
+287,2026-02-19 10:00:19.133,19.13,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,383,AT_DRAWER,Standard cash handling
+294,2026-02-19 10:00:19.600,19.6,LEGIT_SALE,OPEN,True,standard_cash_handling,LOW,370,383,AT_DRAWER,Standard cash handling
+301,2026-02-19 10:00:20.066,20.07,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,374,327,AT_DRAWER,"Right hand inside cash drawer, picking up bills"
+308,2026-02-19 10:00:20.533,20.53,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,369,307,LIFTING,Hand lifts cash from drawer compartment
+315,2026-02-19 10:00:21.000,21.0,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,360,280,LIFTING,"Bills visible in hand, lifting above drawer"
+322,2026-02-19 10:00:21.466,21.47,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,341,261,LIFTING,"Bills visible in hand, lifting above drawer"
+329,2026-02-19 10:00:21.933,21.93,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,314,251,LATERAL_MOVE,Hand moves laterally away from drawer
+336,2026-02-19 10:00:22.399,22.4,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,286,258,LATERAL_MOVE,"Hand moving toward body, away from register"
+343,2026-02-19 10:00:22.866,22.87,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,265,267,TOWARD_BODY,Hand approaching biller's body/pocket area
+350,2026-02-19 10:00:23.333,23.33,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,253,276,TOWARD_BODY,Hand near right hip pocket region
+357,2026-02-19 10:00:23.800,23.8,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,247,286,NEAR_POCKET,Hand entering pocket zone - CRITICAL
+364,2026-02-19 10:00:24.266,24.27,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,245,292,IN_POCKET,Hand inside pocket - concealing cash
+371,2026-02-19 10:00:24.733,24.73,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,247,290,IN_POCKET,Hand remains in pocket - cash deposited
+378,2026-02-19 10:00:25.199,25.2,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,255,279,WITHDRAWING,Hand withdrawing from pocket (empty)
+385,2026-02-19 10:00:25.666,25.67,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,273,266,RETURNING,Hand returning to counter area
+392,2026-02-19 10:00:26.133,26.13,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,298,262,RETURNING,Hand moving back toward register
+399,2026-02-19 10:00:26.600,26.6,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,326,274,RETURNING,Hand approaching drawer again
+406,2026-02-19 10:00:27.066,27.07,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,352,292,AT_COUNTER,Hand back at counter - acting normal
+413,2026-02-19 10:00:27.533,27.53,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,370,311,AT_DRAWER,Hand back at drawer - resuming normal behavior
+420,2026-02-19 10:00:28.000,28.0,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,375,325,AT_DRAWER,Hand inside drawer - appears normal again
+427,2026-02-19 10:00:28.466,28.47,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,375,329,AT_DRAWER,Hand inside drawer - appears normal again
+434,2026-02-19 10:00:28.933,28.93,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,375,330,AT_DRAWER,Fully back to standard position
+441,2026-02-19 10:00:29.399,29.4,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,375,330,AT_DRAWER,Normal cash handling resumed
+448,2026-02-19 10:00:29.866,29.87,BEHAVIORAL_ANOMALY,OPEN,True,hand_to_pocket,HIGH,375,330,AT_DRAWER,Normal cash handling resumed
+455,2026-02-19 10:00:30.333,30.33,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+462,2026-02-19 10:00:30.800,30.8,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+469,2026-02-19 10:00:31.266,31.27,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+476,2026-02-19 10:00:31.733,31.73,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+483,2026-02-19 10:00:32.200,32.2,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+490,2026-02-19 10:00:32.666,32.67,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+497,2026-02-19 10:00:33.133,33.13,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+504,2026-02-19 10:00:33.600,33.6,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+511,2026-02-19 10:00:34.066,34.07,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+518,2026-02-19 10:00:34.533,34.53,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+525,2026-02-19 10:00:35.000,35.0,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+532,2026-02-19 10:00:35.466,35.47,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+539,2026-02-19 10:00:35.933,35.93,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+546,2026-02-19 10:00:36.399,36.4,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+553,2026-02-19 10:00:36.866,36.87,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+560,2026-02-19 10:00:37.333,37.33,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+567,2026-02-19 10:00:37.799,37.8,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+574,2026-02-19 10:00:38.266,38.27,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+581,2026-02-19 10:00:38.733,38.73,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+588,2026-02-19 10:00:39.200,39.2,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+595,2026-02-19 10:00:39.666,39.67,LOGICAL_ANOMALY,OPEN,True,hands_on_drawer,HIGH,350,370,AT_DRAWER,Hand manually opening drawer
+602,2026-02-19 10:00:40.133,40.13,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+609,2026-02-19 10:00:40.600,40.6,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+616,2026-02-19 10:00:41.066,41.07,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+623,2026-02-19 10:00:41.533,41.53,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+630,2026-02-19 10:00:42.000,42.0,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+637,2026-02-19 10:00:42.466,42.47,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+644,2026-02-19 10:00:42.933,42.93,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+651,2026-02-19 10:00:43.399,43.4,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+658,2026-02-19 10:00:43.866,43.87,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+665,2026-02-19 10:00:44.333,44.33,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+672,2026-02-19 10:00:44.799,44.8,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+679,2026-02-19 10:00:45.266,45.27,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+686,2026-02-19 10:00:45.733,45.73,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+693,2026-02-19 10:00:46.200,46.2,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+700,2026-02-19 10:00:46.666,46.67,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+707,2026-02-19 10:00:47.133,47.13,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+714,2026-02-19 10:00:47.600,47.6,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+721,2026-02-19 10:00:48.066,48.07,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+728,2026-02-19 10:00:48.533,48.53,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+735,2026-02-19 10:00:49.000,49.0,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+742,2026-02-19 10:00:49.466,49.47,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+749,2026-02-19 10:00:49.933,49.93,PHYSICAL_ANOMALY,OPEN,False,no_person,CRITICAL,,,,No person
+756,2026-02-19 10:00:50.399,50.4,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+763,2026-02-19 10:00:50.866,50.87,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+770,2026-02-19 10:00:51.333,51.33,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+777,2026-02-19 10:00:51.799,51.8,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+784,2026-02-19 10:00:52.266,52.27,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+791,2026-02-19 10:00:52.733,52.73,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+798,2026-02-19 10:00:53.200,53.2,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+805,2026-02-19 10:00:53.666,53.67,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+812,2026-02-19 10:00:54.133,54.13,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+819,2026-02-19 10:00:54.600,54.6,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+826,2026-02-19 10:00:55.066,55.07,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+833,2026-02-19 10:00:55.533,55.53,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+840,2026-02-19 10:00:56.000,56.0,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+847,2026-02-19 10:00:56.466,56.47,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+854,2026-02-19 10:00:56.933,56.93,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+861,2026-02-19 10:00:57.399,57.4,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+868,2026-02-19 10:00:57.866,57.87,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+875,2026-02-19 10:00:58.333,58.33,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+882,2026-02-19 10:00:58.799,58.8,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+889,2026-02-19 10:00:59.266,59.27,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter
+896,2026-02-19 10:00:59.733,59.73,NORMAL,CLOSED,True,hands_on_counter,LOW,280,305,IDLE,Hands at rest on counter

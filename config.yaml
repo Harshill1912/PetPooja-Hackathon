@@ -1,0 +1,31 @@
+video:
+  source: 0                          # 0 = webcam, or RTSP URL / file path
+  fps: 30
+  resolution: [1280, 720]
+  drawer_roi: [400, 350, 800, 550]   # [x1, y1, x2, y2] region of interest for drawer
+  counter_roi: [100, 100, 1100, 600] # ROI for the full counter area
+
+pos:
+  log_file: "pos_logs/transactions.csv"
+  poll_interval_ms: 100              # polling interval for new POS events
+  timestamp_format: "%Y-%m-%d %H:%M:%S.%f"
+
+detection:
+  drawer_open_threshold: 0.7         # confidence threshold for drawer-open detection
+  person_confidence: 0.5
+  suspicious_action_threshold: 0.6
+  temporal_tolerance_ms: 2000        # max ms gap between POS event and video event
+
+anomaly:
+  weight_logical: 0.4                # drawer open without POS command
+  weight_physical: 0.3               # forced/tampered access
+  weight_behavioral: 0.3             # suspicious hand movements
+  alert_threshold: 0.65              # score above this triggers alert
+
+alerts:
+  enable_webhook: false
+  webhook_url: ""
+  enable_email: false
+  email_to: ""
+  dashboard_port: 5000
+  cooldown_seconds: 30               # min seconds between repeated alerts

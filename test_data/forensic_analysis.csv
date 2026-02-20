@@ -1,0 +1,61 @@
+second,timestamp,scenario,expected_alert,detected_anomaly,anomaly_type,score,severity,drawer_state,person_present,hand_phase,hand_detail,pos_match,pos_details,rules_triggered,description
+0,10:00:00.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CARD_SALE(gap=2000ms),0,No anomaly detected.
+1,10:00:01.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CARD_SALE(gap=1000ms),0,No anomaly detected.
+2,10:00:02.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CARD_SALE(gap=0ms),0,No anomaly detected.
+3,10:00:03.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CARD_SALE(gap=1000ms); SYSTEM_HEARTBEAT(gap=2000ms),0,No anomaly detected.
+4,10:00:04.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CARD_SALE(gap=2000ms); SYSTEM_HEARTBEAT(gap=1000ms),0,No anomaly detected.
+5,10:00:05.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,SYSTEM_HEARTBEAT(gap=0ms),0,No anomaly detected.
+6,10:00:06.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,SYSTEM_HEARTBEAT(gap=1000ms),0,No anomaly detected.
+7,10:00:07.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,SYSTEM_HEARTBEAT(gap=2000ms),0,No anomaly detected.
+8,10:00:08.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CASH_SALE(gap=2000ms),0,No anomaly detected.
+9,10:00:09.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CASH_SALE(gap=1000ms),0,No anomaly detected.
+10,10:00:10.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,IDLE,Hands at rest on counter,YES,CASH_SALE(gap=0ms); DRAWER_OPEN(gap=2000ms),0,No anomaly detected.
+11,10:00:11.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,CASH_SALE(gap=1000ms); DRAWER_OPEN(gap=1000ms),0,No anomaly detected.
+12,10:00:12.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,CASH_SALE(gap=2000ms); DRAWER_OPEN(gap=0ms),0,No anomaly detected.
+13,10:00:13.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,DRAWER_OPEN(gap=1000ms); CASH_SALE(gap=2000ms),0,No anomaly detected.
+14,10:00:14.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,DRAWER_OPEN(gap=2000ms); CASH_SALE(gap=1000ms),0,No anomaly detected.
+15,10:00:15.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,CASH_SALE(gap=0ms),0,No anomaly detected.
+16,10:00:16.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,CASH_SALE(gap=1000ms); DRAWER_CLOSE(gap=2000ms),0,No anomaly detected.
+17,10:00:17.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,CASH_SALE(gap=2000ms); DRAWER_CLOSE(gap=1000ms),0,No anomaly detected.
+18,10:00:18.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,DRAWER_CLOSE(gap=0ms); CASH_SALE(gap=2000ms),0,No anomaly detected.
+19,10:00:19.000,LEGIT_SALE,False,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Standard cash handling,YES,DRAWER_CLOSE(gap=1000ms); CASH_SALE(gap=1000ms); DRAWER_OPEN(gap=2000ms),0,No anomaly detected.
+20,10:00:20.000,BEHAVIORAL_ANOMALY,True,True,BEHAVIORAL_ANOMALY,0.85,HIGH,OPEN,True,AT_DRAWER,"Right hand inside cash drawer, picking up bills",YES,DRAWER_CLOSE(gap=2000ms); CASH_SALE(gap=0ms); DRAWER_OPEN(gap=1000ms),1,Suspicious action 'hand_to_pocket' detected during authorized drawer access. The biller's hand movements are inconsistent with standard cash handling (suspicion score: 0.85).
+21,10:00:21.000,BEHAVIORAL_ANOMALY,True,True,BEHAVIORAL_ANOMALY,0.85,HIGH,OPEN,True,LIFTING,"Bills visible in hand, lifting above drawer",YES,CASH_SALE(gap=1000ms); DRAWER_OPEN(gap=0ms),1,Suspicious action 'hand_to_pocket' detected during authorized drawer access. The biller's hand movements are inconsistent with standard cash handling (suspicion score: 0.85).
+22,10:00:22.000,BEHAVIORAL_ANOMALY,True,True,BEHAVIORAL_ANOMALY,0.85,HIGH,OPEN,True,LATERAL_MOVE,Hand moves laterally away from drawer,YES,CASH_SALE(gap=2000ms); DRAWER_OPEN(gap=1000ms),1,Suspicious action 'hand_to_pocket' detected during authorized drawer access. The biller's hand movements are inconsistent with standard cash handling (suspicion score: 0.85).
+23,10:00:23.000,BEHAVIORAL_ANOMALY,True,True,BEHAVIORAL_ANOMALY,0.85,HIGH,OPEN,True,TOWARD_BODY,Hand approaching biller's body/pocket area,YES,DRAWER_OPEN(gap=2000ms),1,Suspicious action 'hand_to_pocket' detected during authorized drawer access. The biller's hand movements are inconsistent with standard cash handling (suspicion score: 0.85).
+24,10:00:24.000,BEHAVIORAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,NEAR_POCKET,Hand entering pocket zone - CRITICAL,NO,NONE,0,No anomaly detected.
+25,10:00:25.000,BEHAVIORAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,WITHDRAWING,Hand withdrawing from pocket (empty),NO,NONE,0,No anomaly detected.
+26,10:00:26.000,BEHAVIORAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,RETURNING,Hand moving back toward register,NO,NONE,0,No anomaly detected.
+27,10:00:27.000,BEHAVIORAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_COUNTER,Hand back at counter - acting normal,NO,NONE,0,No anomaly detected.
+28,10:00:28.000,BEHAVIORAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand inside drawer - appears normal again,NO,NONE,0,No anomaly detected.
+29,10:00:29.000,BEHAVIORAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Fully back to standard position,NO,NONE,0,No anomaly detected.
+30,10:00:30.000,LOGICAL_ANOMALY,True,True,LOGICAL_ANOMALY,0.9,HIGH,OPEN,True,AT_DRAWER,Normal cash handling resumed,NO,NONE,1,"Cash drawer opened without a corresponding POS command. No CASH_SALE, SHIFT_END, or DAY_END event found within the temporal tolerance window."
+31,10:00:31.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+32,10:00:32.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+33,10:00:33.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+34,10:00:34.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+35,10:00:35.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+36,10:00:36.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+37,10:00:37.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+38,10:00:38.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+39,10:00:39.000,LOGICAL_ANOMALY,True,False,NONE,0.0,LOW,OPEN,True,AT_DRAWER,Hand manually opening drawer,NO,NONE,0,No anomaly detected.
+40,10:00:40.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.921,CRITICAL,OPEN,False,,No person,NO,NONE,2,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+41,10:00:41.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+42,10:00:42.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+43,10:00:43.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+44,10:00:44.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+45,10:00:45.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+46,10:00:46.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+47,10:00:47.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+48,10:00:48.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+49,10:00:49.000,PHYSICAL_ANOMALY,True,True,PHYSICAL_ANOMALY,0.95,CRITICAL,OPEN,False,,No person,NO,NONE,1,Cash drawer accessed while the billing station is unattended. No authorized personnel detected at the counter.
+50,10:00:50.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,,No person,YES,BILLER_LOGIN(gap=2000ms),0,No anomaly detected.
+51,10:00:51.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,BILLER_LOGIN(gap=1000ms),0,No anomaly detected.
+52,10:00:52.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,BILLER_LOGIN(gap=0ms),0,No anomaly detected.
+53,10:00:53.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,BILLER_LOGIN(gap=1000ms); CASH_SALE(gap=2000ms),0,No anomaly detected.
+54,10:00:54.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,BILLER_LOGIN(gap=2000ms); CASH_SALE(gap=1000ms),0,No anomaly detected.
+55,10:00:55.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CASH_SALE(gap=0ms),0,No anomaly detected.
+56,10:00:56.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CASH_SALE(gap=1000ms); SHIFT_END(gap=2000ms),0,No anomaly detected.
+57,10:00:57.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,CASH_SALE(gap=2000ms); SHIFT_END(gap=1000ms),0,No anomaly detected.
+58,10:00:58.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,SHIFT_END(gap=0ms),0,No anomaly detected.
+59,10:00:59.000,NORMAL,False,False,NONE,0.0,LOW,CLOSED,True,IDLE,Hands at rest on counter,YES,SHIFT_END(gap=1000ms),0,No anomaly detected.

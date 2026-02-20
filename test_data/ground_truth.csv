@@ -1,0 +1,7 @@
+start_sec,end_sec,label,expected_alert,description,drawer_open,person_present,hand_suspicious,pos_authorized,hand_action
+0,10,NORMAL,False,"Normal operation - biller standing, drawer closed, hands on counter",False,True,False,True,hands_on_counter
+10,20,LEGIT_SALE,False,"Authorized cash sale - customer pays, drawer opens with POS match",True,True,False,True,standard_cash_handling
+20,30,BEHAVIORAL_ANOMALY,True,THEFT: Biller pockets cash - hand moves from drawer to right pocket,True,True,True,True,hand_to_pocket
+30,40,LOGICAL_ANOMALY,True,Drawer opened physically without any POS command or transaction,True,True,False,False,hands_on_drawer
+40,50,PHYSICAL_ANOMALY,True,Drawer accessed while station completely unattended - no person,True,False,False,False,no_person
+50,60,NORMAL,False,"Recovery - biller returns, drawer closed, normal operation resumes",False,True,False,True,hands_on_counter
