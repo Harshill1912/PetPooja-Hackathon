@@ -29,3 +29,16 @@ alerts:
   email_to: ""
   dashboard_port: 5000
   cooldown_seconds: 30               # min seconds between repeated alerts
+
+reconciliation:
+  cash_mismatch_threshold: 100       # Rs — alert if difference exceeds this
+  opening_cash_default: 2000         # default opening float per shift
+  unauthorized_removal_window_ms: 120000  # 2 min — video removal vs petty cash
+  repeat_offender_threshold: 3       # flag cashier after N unexplained losses
+  petty_cash_reasons:
+    - "Change for customer"
+    - "Milk / Tea / Snacks"
+    - "Delivery tip"
+    - "Office supplies"
+    - "Emergency / Medical"
+    - "Other"
