@@ -1,11 +1,13 @@
 """
-Rule-based anomaly classification for five threat types:
+Rule-based anomaly classification for seven threat types:
 
 1. LOGICAL_ANOMALY        - Drawer opens without a matching POS command
 2. PHYSICAL_ANOMALY       - Drawer accessed when station is unattended
 3. BEHAVIORAL_ANOMALY     - Suspicious hand movements during authorized access
-4. CASH_SHORTAGE          - End-of-shift cash count below expected amount
-5. UNAUTHORIZED_REMOVAL   - Cash removed without petty cash entry logged
+4. CASH_SKIMMING          - Per-transaction: notes diverted instead of deposited
+5. CASH_SHORTAGE          - End-of-shift cash count below expected amount
+6. UNAUTHORIZED_REMOVAL   - Cash removed without petty cash entry logged
+7. POSE_ANOMALY           - PoseLift-inspired: body pose deviates from learned normal
 """
 
 
@@ -91,7 +93,90 @@ class AnomalyRules:
         return None
 
     # ------------------------------------------------------------------ #
-    #  NEW: Cash Reconciliation Rules
+    #  REAL-TIME: Per-Transaction Cash Skimming
+    # ------------------------------------------------------------------ #
+
+    @staticmethod
+    def check_cash_skimming(transaction_result: dict) -> dict | None:
+        """
+        RULE: Video-estimated cash deposit is significantly less than POS amount.
+
+        Detects partial cash theft during a transaction using denomination-aware
+        detection or note-count ratios:
+          - POS says Rs400 (4x Rs100 notes)
+          - 3 notes (Rs300) go into drawer, 1 note (Rs100) goes to pocket
+          - Estimated theft = Rs100 (EXACT when denomination detected)
+
+        Uses DUAL THRESHOLD:
+          - divert_ratio >= 20% (catches 1-in-4 = 25%)
+          - OR absolute theft >= Rs50 (catches even small diversions)
+
+        Args:
+            transaction_result: Output from TransactionTracker._finalize()
+                                or CashCounter._finalize_transaction()
+
+        Returns:
+            Alert dict or None.
+        """
+        if not transaction_result or not transaction_result.get("is_skimming"):
+            return None
+
+        pos_amount = transaction_result["pos_amount"]
+        est_deposit = transaction_result["estimated_deposit"]
+        est_theft = transaction_result["estimated_theft"]
+        notes_deposited = transaction_result["notes_deposited"]
+        notes_diverted = transaction_result["notes_diverted"]
+        divert_ratio = transaction_result["divert_ratio"]
+        txn_id = transaction_result["transaction_id"]
+        estimation_method = transaction_result.get("estimation_method", "ratio")
+
+        severity = "HIGH" if est_theft < 300 else "CRITICAL"
+        score = min(divert_ratio + 0.3, 1.0)
+
+        # Build denomination breakdown string if available
+        denom_log = transaction_result.get("denomination_log", [])
+        deposited_notes_str = ""
+        diverted_notes_str = ""
+        if denom_log:
+            deposited_denoms = [d["denomination"] for d in denom_log if d["location"] == "drawer"]
+            diverted_denoms = [d["denomination"] for d in denom_log if d["location"] == "diverted"]
+            if deposited_denoms:
+                deposited_notes_str = " [" + "+".join(f"Rs{d}" for d in deposited_denoms) + "]"
+            if diverted_denoms:
+                diverted_notes_str = " [" + "+".join(f"Rs{d}" for d in diverted_denoms) + "]"
+
+        method_label = "EXACT denomination" if estimation_method == "denomination" else "ratio estimate"
+
+        return {
+            "type": "CASH_SKIMMING",
+            "severity": severity,
+            "score": round(score, 2),
+            "description": (
+                f"Real-time cash skimming detected ({method_label}) in {txn_id}. "
+                f"POS recorded Rs{pos_amount:.0f} but only Rs{est_deposit:.0f} "
+                f"deposited{deposited_notes_str}. "
+                f"Theft: Rs{est_theft:.0f}{diverted_notes_str}. "
+                f"({notes_deposited} notes in, {notes_diverted} diverted)"
+            ),
+            "rule": "Per-Transaction Cash Deposit vs POS Amount Mismatch",
+            "transaction": {
+                "transaction_id": txn_id,
+                "pos_amount": pos_amount,
+                "estimated_deposit": est_deposit,
+                "estimated_theft": est_theft,
+                "rupees_deposited": transaction_result.get("rupees_deposited", 0),
+                "rupees_diverted": transaction_result.get("rupees_diverted", 0),
+                "notes_deposited": notes_deposited,
+                "notes_diverted": notes_diverted,
+                "deposit_ratio": transaction_result["deposit_ratio"],
+                "divert_ratio": divert_ratio,
+                "estimation_method": estimation_method,
+                "denomination_log": denom_log,
+            },
+        }
+
+    # ------------------------------------------------------------------ #
+    #  END-OF-SHIFT: Cash Reconciliation Rules
     # ------------------------------------------------------------------ #
 
     @staticmethod
@@ -130,6 +215,53 @@ class AnomalyRules:
                     "actual": actual,
                     "difference": difference,
                 },
+            }
+        return None
+
+    @staticmethod
+    def check_pose_anomaly(pose_result: dict) -> dict | None:
+        """
+        RULE (PoseLift-inspired): Cashier body pose deviates significantly
+        from the learned normal pattern. Detects pocketing, concealment,
+        and other suspicious postures using z-score anomaly detection
+        on 12 pose features extracted from MediaPipe keypoints.
+
+        Based on: "Exploring Pose-Based Anomaly Detection for Retail Security"
+        (WACV 2025, TeCSAR-UNCC/PoseLift)
+
+        Args:
+            pose_result: Output from PoseAnomalyDetector.process_pose()
+
+        Returns:
+            Alert dict or None.
+        """
+        if not pose_result or not pose_result.get("is_calibrated"):
+            return None
+
+        score = pose_result.get("anomaly_score", 0)
+        threshold = pose_result.get("threshold", 2.5)
+        anomaly_type = pose_result.get("anomaly_type", "NORMAL")
+
+        if score >= threshold and anomaly_type not in ("NORMAL", "NO_POSE"):
+            severity_map = {
+                "POCKETING": "CRITICAL",
+                "FAST_MOVEMENT": "HIGH",
+                "ASYMMETRIC_HANDS": "MEDIUM",
+                "HAND_NEAR_BODY": "HIGH",
+                "POSE_DEVIATION": "MEDIUM",
+            }
+            severity = severity_map.get(anomaly_type, "MEDIUM")
+            return {
+                "type": "POSE_ANOMALY",
+                "description": (
+                    f"PoseLift anomaly: '{anomaly_type}' detected. "
+                    f"Cashier body pose deviates from normal pattern "
+                    f"(z-score: {score:.2f}, threshold: {threshold:.1f}). "
+                    f"Possible theft-related posture change."
+                ),
+                "severity": severity,
+                "score": min(score / 5.0, 1.0),
+                "rule": f"PoseLift Pose Anomaly: {anomaly_type}",
             }
         return None
 

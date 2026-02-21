@@ -29,7 +29,7 @@ class AlertManager:
         if alert_config.get("enable_webhook") and alert_config.get("webhook_url"):
             self.notifiers.append(WebhookNotifier(alert_config["webhook_url"]))
         if alert_config.get("enable_email") and alert_config.get("email_to"):
-            self.notifiers.append(EmailNotifier(alert_config["email_to"]))
+            self.notifiers.append(EmailNotifier(alert_config["email_to"], alert_config.get("smtp", {})))
 
         logger.info(
             f"Alert manager initialized. "

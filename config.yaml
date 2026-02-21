@@ -1,8 +1,9 @@
 video:
   source: 0                          # 0 = webcam, or RTSP URL / file path
-  fps: 30
-  resolution: [1280, 720]
-  drawer_roi: [400, 350, 800, 550]   # [x1, y1, x2, y2] region of interest for drawer
+  live_mode: true                    # Optimize for real-time display
+  fps: 15                            # Lower FPS for better real-time stability on lower hardware
+  resolution: [640, 480]             # SD resolution for faster processing
+  drawer_roi: [200, 250, 450, 400]   # Adjust for standard webcam placement
   counter_roi: [100, 100, 1100, 600] # ROI for the full counter area
 
 pos:
@@ -20,15 +21,30 @@ anomaly:
   weight_logical: 0.4                # drawer open without POS command
   weight_physical: 0.3               # forced/tampered access
   weight_behavioral: 0.3             # suspicious hand movements
+  weight_cash_skimming: 0.5          # real-time per-transaction skimming
+  weight_cash_shortage: 0.4          # end-of-shift cash shortage
+  weight_unauthorized_removal: 0.35  # removal without petty cash entry
   alert_threshold: 0.65              # score above this triggers alert
 
 alerts:
   enable_webhook: false
   webhook_url: ""
-  enable_email: false
-  email_to: ""
+  enable_email: true
+  email_to: "hharshil@example.com"      # <-- SET OWNER EMAIL HERE
+  smtp:
+    server: "smtp.gmail.com"
+    port: 587
+    user: "alerts-system@example.com"
+    password: "your_app_password"    # Use environment variables in production
+    use_tls: true
   dashboard_port: 5000
-  cooldown_seconds: 30               # min seconds between repeated alerts
+  cooldown_seconds: 60               # Increase cooldown to avoid email spam
+
+cash_counting:
+  min_note_area: 800                  # min pixel area for a contour to be a note
+  transaction_window_sec: 15          # seconds to track notes after POS cash sale
+  skimming_ratio_threshold: 0.20      # if >=20% of notes diverted, flag skimming (catches 1-in-4)
+  min_theft_amount: 50                # ANY diversion >= Rs50 also triggers alert (dual threshold)
 
 reconciliation:
   cash_mismatch_threshold: 100       # Rs — alert if difference exceeds this

@@ -24,6 +24,19 @@ logs/
 # Test data (large video files)
 test_data/test_video.mp4
 
+# Large binary files
+*.pt
+*.task
+*.pptx
+models/
+yolov8n.pt
+
+# Generated output (large videos/images)
+detection_report/
+training_output/
+demo_output/
+dataset_preview/
+
 # OS
 Thumbs.db
 .DS_Store

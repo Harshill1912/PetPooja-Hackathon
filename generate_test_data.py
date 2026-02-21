@@ -37,37 +37,37 @@ BASE_TIME = datetime(2026, 2, 19, 10, 0, 0)
 
 # ---- SCENARIO DEFINITIONS ----
 # (start_sec, end_sec, label, description, drawer_open, person_present,
-#  hand_suspicious, pos_authorized, hand_action_detail)
+#  hand_suspicious, pos_authorized, hand_action_detail, expected_deposited, expected_diverted)
 SCENARIOS = [
     (0, 10, "NORMAL",
      "Normal operation - biller standing, drawer closed, hands on counter",
      False, True, False, True,
-     "hands_on_counter"),
+     "hands_on_counter", 0, 0),
 
     (10, 20, "LEGIT_SALE",
      "Authorized cash sale - customer pays, drawer opens with POS match",
      True, True, False, True,
-     "standard_cash_handling"),
+     "standard_cash_handling", 1250, 0),
 
     (20, 30, "BEHAVIORAL_ANOMALY",
      "THEFT: Biller pockets cash - hand moves from drawer to right pocket",
      True, True, True, True,
-     "hand_to_pocket"),
+     "hand_to_pocket", 500, 480), # Expected 980, but 480 pocketed
 
     (30, 40, "LOGICAL_ANOMALY",
      "Drawer opened physically without any POS command or transaction",
      True, True, False, False,
-     "hands_on_drawer"),
+     "hands_on_drawer", 0, 0),
 
     (40, 50, "PHYSICAL_ANOMALY",
      "Drawer accessed while station completely unattended - no person",
      True, False, False, False,
-     "no_person"),
+     "no_person", 0, 0),
 
     (50, 60, "NORMAL",
      "Recovery - biller returns, drawer closed, normal operation resumes",
      False, True, False, True,
-     "hands_on_counter"),
+     "hands_on_counter", 0, 0),
 ]
 
 # ---- HAND TRAJECTORY for behavioral anomaly (20-30s) ----
@@ -656,11 +656,12 @@ def generate_ground_truth():
         writer = csv.writer(f)
         writer.writerow(["start_sec", "end_sec", "label", "expected_alert",
                           "description", "drawer_open", "person_present",
-                          "hand_suspicious", "pos_authorized", "hand_action"])
+                          "hand_suspicious", "pos_authorized", "hand_action",
+                          "expected_deposited", "expected_diverted"])
         for s in SCENARIOS:
             expected_alert = s[2] not in ("NORMAL", "LEGIT_SALE")
             writer.writerow([s[0], s[1], s[2], expected_alert,
-                             s[3], s[4], s[5], s[6], s[7], s[8]])
+                             s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10]])
 
     print(f"  [OK] Ground truth saved: {GROUND_TRUTH_FILE}")
     print()

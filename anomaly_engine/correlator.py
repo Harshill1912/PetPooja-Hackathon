@@ -3,6 +3,9 @@ Event Correlator — the core brain of the theft detection system.
 
 Cross-references video events with POS events using temporal alignment.
 Produces correlated event bundles for the anomaly detector to evaluate.
+
+Also forwards CASH_SALE POS events to the TransactionTracker and feeds
+per-frame CashCounter results to detect real-time cash skimming.
 """
 
 import time
@@ -15,22 +18,31 @@ logger = setup_logger("correlator")
 
 class EventCorrelator:
     """
-    Matches video events ↔ POS events by timestamp.
+    Matches video events <-> POS events by timestamp.
     Uses sliding-window buffers with configurable temporal tolerance.
+
+    Optionally integrates with TransactionTracker for per-transaction
+    cash skimming detection.
     """
 
-    def __init__(self, config: dict, video_queue: Queue, pos_queue: Queue):
+    def __init__(self, config: dict, video_queue: Queue, pos_queue: Queue,
+                 transaction_tracker=None):
         self.video_queue = video_queue
         self.pos_queue = pos_queue
         self.tolerance_ms = config["detection"]["temporal_tolerance_ms"]
+        self.transaction_tracker = transaction_tracker
 
         # Sliding-window buffers
         self.video_buffer = deque(maxlen=300)   # ~10s at 30fps
         self.pos_buffer = deque(maxlen=100)
 
+        # Track drawer state for close-detection
+        self._prev_drawer_state = "closed"
+
         logger.info(
             f"Event correlator initialized. "
-            f"Temporal tolerance: ±{self.tolerance_ms}ms"
+            f"Temporal tolerance: +/-{self.tolerance_ms}ms | "
+            f"Transaction tracker: {'ENABLED' if transaction_tracker else 'DISABLED'}"
         )
 
     def _drain_queues(self):
@@ -43,7 +55,14 @@ class EventCorrelator:
 
         while True:
             try:
-                self.pos_buffer.append(self.pos_queue.get_nowait())
+                pos_event = self.pos_queue.get_nowait()
+                self.pos_buffer.append(pos_event)
+
+                # Forward CASH_SALE events to transaction tracker
+                if self.transaction_tracker:
+                    event_type = pos_event.get("event_type", "")
+                    if event_type == "CASH_SALE":
+                        self.transaction_tracker.on_pos_event(pos_event)
             except Empty:
                 break
 
@@ -58,6 +77,7 @@ class EventCorrelator:
                     "matching_pos_events": [...],
                     "has_pos_match": bool,
                     "temporal_gap_ms": float or None,
+                    "cash_count": dict or None,
                 }
         """
         time.sleep(timeout)
@@ -70,8 +90,19 @@ class EventCorrelator:
         video_event = self.video_buffer.popleft()
         v_ts = video_event["timestamp_ms"]
 
-        # ── Decide if this event is worth correlating ──
+        # ── Feed cash counter data to transaction tracker ──
+        cash_count = video_event.get("cash_count")
+        if cash_count and self.transaction_tracker:
+            self.transaction_tracker.on_video_frame(cash_count)
+
+        # ── Detect drawer close → notify tracker ──
         drawer = video_event.get("drawer", {})
+        current_drawer = drawer.get("state", "closed")
+        if self._prev_drawer_state == "open" and current_drawer == "closed":
+            if self.transaction_tracker:
+                self.transaction_tracker.on_drawer_closed()
+        self._prev_drawer_state = current_drawer
+
         action = video_event.get("action") or {}
 
         is_drawer_event = (
@@ -99,6 +130,7 @@ class EventCorrelator:
             "matching_pos_events": matching_pos,
             "has_pos_match": len(matching_pos) > 0,
             "temporal_gap_ms": min_gap,
+            "cash_count": cash_count,
         }
 
         if is_drawer_event:
